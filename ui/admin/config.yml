@@ -1,0 +1,34 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+
+  - name: "home"
+    label: "Home Page"
+    files:
+      - label: "Home Content"
+        name: "home"
+        file: "content/home.json"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Subtitle", name: "subtitle", widget: "string"}
+          - {label: "Last Updated", name: "last_updated", widget: "datetime"}
+
+  - name: "projects"
+    label: "Projects"
+    files:
+      - label: "Project List"
+        name: "projects"
+        file: "content/projects.json"
+        fields:
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            fields:
+              - {label: "Image", name: "image", widget: "image"}
+              - {label: "Text", name: "text", widget: "string"}
+              - {label: "Date", name: "date", widget: "datetime"}

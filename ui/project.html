@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="projects"></div>
+
+<script>
+fetch('/content/projects.json')
+.then(res => res.json())
+.then(data => {
+  let html = "";
+  data.projects.forEach(p => {
+    html += `
+      <div>
+        <img src="${p.image}" width="200">
+        <p>${p.text}</p>
+        <small>${p.date}</small>
+      </div>
+    `;
+  });
+  document.getElementById("projects").innerHTML = html;
+});
+</script>
+
+</body>
+</html>
